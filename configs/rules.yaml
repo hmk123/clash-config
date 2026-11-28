@@ -1,0 +1,53 @@
+﻿# ============================================================
+#  分流规则片段
+#  可整段复制到你自己配置的 rules: 下，注意顺序从上到下匹配
+#
+#  需要现成节点？ -> https://qiaomimi.de/#/register?code=bkMedjlH
+# ============================================================
+
+# --- 局域网直连 ---
+- DOMAIN-SUFFIX,local,DIRECT
+- IP-CIDR,127.0.0.0/8,DIRECT,no-resolve
+- IP-CIDR,10.0.0.0/8,DIRECT,no-resolve
+- IP-CIDR,172.16.0.0/12,DIRECT,no-resolve
+- IP-CIDR,192.168.0.0/16,DIRECT,no-resolve
+- IP-CIDR,100.64.0.0/10,DIRECT,no-resolve
+
+# --- 广告拦截 ---
+- DOMAIN-KEYWORD,adservice,REJECT
+- DOMAIN-KEYWORD,doubleclick,REJECT
+- DOMAIN-KEYWORD,googleadservices,REJECT
+- DOMAIN-SUFFIX,adnxs.com,REJECT
+- DOMAIN-SUFFIX,ads-twitter.com,REJECT
+
+# --- 苹果服务直连 ---
+- DOMAIN-SUFFIX,apple.com,DIRECT
+- DOMAIN-SUFFIX,icloud.com,DIRECT
+- DOMAIN-SUFFIX,mzstatic.com,DIRECT
+
+# --- 国内常用直连 ---
+- DOMAIN-SUFFIX,cn,DIRECT
+- DOMAIN-SUFFIX,baidu.com,DIRECT
+- DOMAIN-SUFFIX,qq.com,DIRECT
+- DOMAIN-SUFFIX,taobao.com,DIRECT
+- DOMAIN-SUFFIX,jd.com,DIRECT
+- DOMAIN-SUFFIX,aliyun.com,DIRECT
+- DOMAIN-SUFFIX,bilibili.com,DIRECT
+
+# --- 需要代理 ---
+- DOMAIN-SUFFIX,google.com,🚀 节点选择
+- DOMAIN-SUFFIX,googleapis.com,🚀 节点选择
+- DOMAIN-SUFFIX,gstatic.com,🚀 节点选择
+- DOMAIN-SUFFIX,youtube.com,🚀 节点选择
+- DOMAIN-SUFFIX,googlevideo.com,🚀 节点选择
+- DOMAIN-SUFFIX,github.com,🚀 节点选择
+- DOMAIN-SUFFIX,githubusercontent.com,🚀 节点选择
+- DOMAIN-SUFFIX,twitter.com,🚀 节点选择
+- DOMAIN-SUFFIX,x.com,🚀 节点选择
+- DOMAIN-SUFFIX,telegram.org,🚀 节点选择
+- DOMAIN-SUFFIX,openai.com,🚀 节点选择
+- DOMAIN-SUFFIX,chatgpt.com,🚀 节点选择
+
+# --- 兜底 ---
+- GEOIP,CN,DIRECT
+- MATCH,🐟 兜底分流
