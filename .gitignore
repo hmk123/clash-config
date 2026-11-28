@@ -1,0 +1,8 @@
+﻿# 本地订阅与节点缓存，含隐私信息，切勿提交
+providers/
+ruleset/
+*.log
+
+# 编辑器
+.vscode/
+.idea/
