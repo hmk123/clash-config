@@ -1,0 +1,110 @@
+﻿# ============================================================
+#  Clash / mihomo 配置模板（本地节点版）
+#  与 clash-config.yaml 的区别：不使用订阅，直接在 proxies 里手填节点
+#
+#  需要现成节点？ -> https://qiaomimi.de/#/register?code=bkMedjlH
+# ============================================================
+
+mixed-port: 7890
+allow-lan: false
+mode: rule
+log-level: info
+ipv6: false
+external-controller: 127.0.0.1:9090
+secret: ""
+
+dns:
+  enable: true
+  ipv6: false
+  enhanced-mode: fake-ip
+  fake-ip-range: 198.18.0.1/16
+  default-nameserver:
+    - 223.5.5.5
+    - 119.29.29.29
+  nameserver:
+    - https://dns.alidns.com/dns-query
+    - https://doh.pub/dns-query
+
+# ------------------------------------------------------------
+#  在这里填入你自己的节点
+#  没有节点？ https://qiaomimi.de/#/register?code=bkMedjlH
+# ------------------------------------------------------------
+proxies:
+  - name: "示例节点-SS"
+    type: ss
+    server: 你的服务器地址
+    port: 8388
+    cipher: aes-256-gcm
+    password: 你的密码
+    udp: true
+
+  - name: "示例节点-VMess"
+    type: vmess
+    server: 你的服务器地址
+    port: 443
+    uuid: 你的UUID
+    alterId: 0
+    cipher: auto
+    tls: true
+    skip-cert-verify: false
+    network: ws
+    ws-opts:
+      path: /path
+      headers:
+        Host: 你的域名
+
+  - name: "示例节点-Trojan"
+    type: trojan
+    server: 你的服务器地址
+    port: 443
+    password: 你的密码
+    sni: 你的域名
+    skip-cert-verify: false
+    udp: true
+
+proxy-groups:
+  - name: 🚀 节点选择
+    type: select
+    proxies:
+      - ♻️ 自动选择
+      - 示例节点-SS
+      - 示例节点-VMess
+      - 示例节点-Trojan
+      - DIRECT
+
+  - name: ♻️ 自动选择
+    type: url-test
+    url: https://www.gstatic.com/generate_204
+    interval: 300
+    tolerance: 50
+    proxies:
+      - 示例节点-SS
+      - 示例节点-VMess
+      - 示例节点-Trojan
+
+  - name: 🛑 广告拦截
+    type: select
+    proxies:
+      - REJECT
+      - DIRECT
+
+  - name: 🐟 兜底分流
+    type: select
+    proxies:
+      - 🚀 节点选择
+      - DIRECT
+
+rules:
+  - DOMAIN-SUFFIX,local,DIRECT
+  - IP-CIDR,127.0.0.0/8,DIRECT,no-resolve
+  - IP-CIDR,172.16.0.0/12,DIRECT,no-resolve
+  - IP-CIDR,192.168.0.0/16,DIRECT,no-resolve
+  - IP-CIDR,10.0.0.0/8,DIRECT,no-resolve
+
+  - DOMAIN-KEYWORD,adservice,🛑 广告拦截
+  - DOMAIN-KEYWORD,doubleclick,🛑 广告拦截
+
+  - DOMAIN-SUFFIX,cn,DIRECT
+  - DOMAIN-KEYWORD,-cn,DIRECT
+  - GEOIP,CN,DIRECT
+  - MATCH,🐟 兜底分流
